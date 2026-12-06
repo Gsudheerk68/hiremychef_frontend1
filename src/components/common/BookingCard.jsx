@@ -6,7 +6,7 @@ import { fmtDateTime, inr } from '../../utils/format'
 export default function BookingCard({ b, who = 'chef', actions }) {
   const name = who === 'chef' ? b.chef_name : b.customer_name
   return <article className="card flex flex-col gap-4 p-5 sm:flex-row">
-    {who === 'chef' ? <Img src={b.chef_photo} alt={name || 'Chef'} className="h-24 w-24 shrink-0 rounded-xl" /> : <div className="grid h-24 w-24 shrink-0 place-items-center rounded-xl bg-brand-50 font-display text-3xl font-bold text-brand-600">{(name || '?')[0]}</div>}
+   
     <div className="min-w-0 flex-1 space-y-1.5">
       <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-lg">{name || 'Booking #' + b.id}</h3><Badge tone={b.status}>{b.status}</Badge></div>
       <p className="text-sm font-medium text-ink-800">{b.service_type}</p>
